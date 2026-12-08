@@ -6,6 +6,8 @@ COPY . .
 RUN bun install --frozen-lockfile
 
 ENV NODE_ENV=production
+ENV HOST=0.0.0.0
+ENV PORT=8080
 EXPOSE 8080
 
-CMD ["sh", "-c", "bunx --cwd apps/api medusa db:migrate && PORT=8080 bun run --cwd apps/api start"]
+CMD ["sh", "-c", "PORT=8080 HOST=0.0.0.0 bun run --cwd apps/api start"]
