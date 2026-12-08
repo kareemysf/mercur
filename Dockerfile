@@ -1,14 +1,12 @@
 FROM oven/bun:1 AS base
 WORKDIR /app
 
-COPY package.json bun.lock* ./
-COPY apps ./apps
-COPY packages ./packages
+COPY . .
 
 RUN bun install --frozen-lockfile
-RUN bun run --cwd apps/api build
+RUN bun run --cwd packages/api build
 
 ENV NODE_ENV=production
 EXPOSE 8080
 
-CMD ["sh", "-c", "bunx --cwd apps/api medusa db:migrate && PORT=8080 bun run --cwd apps/api start"]
+CMD ["sh", "-c", "bunx --cwd packages/api medusa db:migrate && PORT=8080 bun run --cwd packages/api start"]
