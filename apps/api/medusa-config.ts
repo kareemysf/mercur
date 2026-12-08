@@ -6,7 +6,7 @@ loadEnv(process.env.NODE_ENV || 'development', process.cwd())
 const REDIS_URL = process.env.REDIS_URL || 'redis://localhost:6379'
 const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY
 
-module.exports = withMercur({
+export default withMercur({
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
     redisUrl: REDIS_URL,
