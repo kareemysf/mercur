@@ -17,7 +17,8 @@
     "headless",
     "medusa"
   ],
-  "scripts": {
+"scripts": {
+    "build": "medusa build",
     "seed": "medusa exec ./src/scripts/seed.ts",
     "stripe:simulate": "medusa exec ./src/scripts/simulate-stripe-payouts.ts",
     "stripe:check-webhooks": "medusa exec ./src/scripts/check-stripe-webhooks.ts",
@@ -40,8 +41,8 @@
     "@mercurjs/core": "*",
     "@mercurjs/stripe-connector-plugin": "*",
     "@mercurjs/types": "*",
-    "http-proxy-middleware": "^3.0.3",
-    "@mercurjs/cli": "*"
+    "@mercurjs/cli": "*",
+    "http-proxy-middleware": "^3.0.3"
   },
   "devDependencies": {
     "@medusajs/test-utils": "2.23.2",
