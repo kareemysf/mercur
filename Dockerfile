@@ -5,6 +5,7 @@ COPY . .
 
 RUN bun install --frozen-lockfile
 RUN bun run --cwd packages/cli build
+RUN bun run --cwd packages/dashboard-sdk build
 RUN bun run --cwd packages/core build
 RUN bun run --cwd apps/api build
 
