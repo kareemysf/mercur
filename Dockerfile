@@ -8,6 +8,7 @@ RUN bun run --cwd packages/cli build
 RUN bun run --cwd packages/dashboard-sdk build
 RUN bun run --cwd packages/types build
 RUN bun run --cwd packages/core build
+RUN bun run --cwd packages/plugins/stripe-connector build
 RUN bun run --cwd apps/api build
 
 ENV NODE_ENV=production
