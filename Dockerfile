@@ -4,6 +4,7 @@ WORKDIR /app
 COPY . .
 
 RUN bun install --frozen-lockfile
+RUN bun run --cwd packages/core build
 RUN bun run --cwd apps/api build
 
 ENV NODE_ENV=production
